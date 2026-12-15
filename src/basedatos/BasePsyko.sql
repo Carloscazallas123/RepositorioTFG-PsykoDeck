@@ -19,6 +19,9 @@ CREATE TABLE IF NOT EXISTS Tipos (
   CONSTRAINT Pk_Id_tipo PRIMARY KEY (Id_tipo)
 );
 
+-- CREATE TABLE IF NOT EXISTS Criaturas (
+-- );
+
 
 
 
