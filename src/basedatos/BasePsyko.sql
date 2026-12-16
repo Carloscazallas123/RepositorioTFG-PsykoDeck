@@ -25,11 +25,13 @@ CREATE TABLE IF NOT EXISTS Criaturas (
   Atq INT NOT NULL COMMENT 'Ataque de la criatura',
   Vid INT NOT NULL COMMENT 'Vida de la criatura',
   Vel INT NOT NULL COMMENT 'Velocidad de la criatura',
-  Psique INT NOT NULL COMMENT 'Psique de la criatura'
-  Id_tipo 
-  
-  
+  Psique INT NOT NULL COMMENT 'Psique de la criatura',
+  Id_tipo INT NOT NULL COMMENT 'Identificador del tipo',
+  CONSTRAINT PK_Id_criatura PRIMARY KEY (Id_criatura),
+  CONSTRAINT FK_Id_tipo FOREIGN KEY (Id_tipo) REFERENCES Tipos(Id_tipo)
 );
+
+
 
 
 
