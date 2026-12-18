@@ -11,13 +11,13 @@ CREATE TABLE IF NOT EXISTS Usuarios (
   Flower         ENUM('Afterline','Redline','BlackLine') NULL,
   Fragment_soul  INT UNSIGNED NOT NULL DEFAULT 0,
   CONSTRAINT PK_Usuario PRIMARY KEY (Id_usuario)
-);
+) COMMENT 'Tabla de los Usuarios';
 
 CREATE TABLE IF NOT EXISTS Tipos (
   Id_tipo INT NOT NULL AUTO_INCREMENT,
   Nombre  VARCHAR(20) NOT NULL,
   CONSTRAINT PK_Tipo PRIMARY KEY (Id_tipo)
-);
+) COMMENT 'Tabla de los Tipos';
 
 CREATE TABLE IF NOT EXISTS Cartas (
   Id_carta   INT NOT NULL AUTO_INCREMENT,
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS Cartas (
   Nombre     VARCHAR(60) NOT NULL,
   Psique     INT NOT NULL,
   CONSTRAINT PK_Carta PRIMARY KEY (Id_carta)
-);
+) COMMENT 'Tabla de las Cartas';
 
 CREATE TABLE IF NOT EXISTS Criaturas (
   Id_criatura INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador de la criatura',
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS Criaturas (
   CONSTRAINT PK_Criatura PRIMARY KEY (Id_criatura),
   CONSTRAINT FK_Criatura_Carta FOREIGN KEY (Id_carta) REFERENCES Cartas(Id_carta),
   CONSTRAINT FK_Criatura_Tipo FOREIGN KEY (Id_tipo) REFERENCES Tipos(Id_tipo)
-);
+) COMMENT 'Tabla de las Criaturas';
 
 CREATE TABLE IF NOT EXISTS Hechizos (
   Id_Hechizo INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador del Hechizo',
@@ -46,17 +46,22 @@ CREATE TABLE IF NOT EXISTS Hechizos (
   Id_carta INT NULL COMMENT 'Identificador de la carta',
   CONSTRAINT PK_Hechizo PRIMARY KEY (Id_Hechizo),
   CONSTRAINT FK_Hechizo_Carta FOREIGN KEY (Id_carta) REFERENCES Cartas(Id_carta)
-);
+) COMMENT 'Tabla de los Hechicos';
 
 CREATE TABLE IF NOT EXISTS Escenarios (
  Id_Escenario INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador del escenario',
  Nombre VARCHAR(50) NOT NULL COMMENT 'Nombre del escenario',
  Descripcion VARCHAR(500) NOT NULL COMMENT 'Descripcion del escenario',
  CONSTRAINT PK_Escenario PRIMARY KEY (Id_Escenario)
-);
+) COMMENT 'Tabla de los escenarios';
 
 
 CREATE TABLE IF NOT EXISTS Objetos (
- ID_
+ Id_Objetos INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador de los objetos',
+ Nombre VARCHAR(50) NOT NULL COMMENT 'Nombre del objeto',
+ Descripcion VARCHAR(120) NOT NULL COMMENT 'Descripcion del objeto',
+ Coste INT NOT NULL COMMENT 'Costo del Objeto',
+ CONSTRAINT Pk_Id_Objetos PRIMARY KEY (Id_Objetos)
+) COMMENT 'Tabla de los Objetos';
 
-);
+
