@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS Tipos (
 
 CREATE TABLE IF NOT EXISTS Criaturas (
   Id_criatura INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador de la criatura',
+  Urlimg VARCHAR(2000) NOT NULL COMMENT 'Ruta de la Imagen',
   Nombre VARCHAR(60) NOT NULL COMMENT 'Nombre  de la criatura',
   Atq INT NOT NULL COMMENT 'Ataque de la criatura',
   Vid INT NOT NULL COMMENT 'Vida de la criatura',
@@ -31,7 +32,14 @@ CREATE TABLE IF NOT EXISTS Criaturas (
   CONSTRAINT FK_Id_tipo FOREIGN KEY (Id_tipo) REFERENCES Tipos(Id_tipo)
 );
 
-
+CREATE TABLE IF NOT EXISTS Hechizos (
+ Id_Hechizo INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador del hechizo',
+ Urlimg VARCHAR(2000) NOT NULL COMMENT 'Ruta de la Imagen',
+ Nombre Varchar(60) NOT NULL COMMENT 'Nombre del Hechizo',
+ Efecto Varchar(60) NOT NULL COMMENT 'Efecto del Hechizo',
+ Psique INT NOT NULL COMMENT 'Psique de la criatura',
+ CONSTRAINT Pk_Id_Hechizo PRIMARY KEY (Id_Hechizo)
+);
 
 
 
