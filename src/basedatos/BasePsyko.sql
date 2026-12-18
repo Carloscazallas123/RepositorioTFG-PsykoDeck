@@ -57,11 +57,11 @@ CREATE TABLE IF NOT EXISTS Escenarios (
 
 
 CREATE TABLE IF NOT EXISTS Objetos (
- Id_Objetos INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador de los objetos',
+ Id_Objeto INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador de los objetos',
  Nombre VARCHAR(50) NOT NULL COMMENT 'Nombre del objeto',
  Descripcion VARCHAR(120) NOT NULL COMMENT 'Descripcion del objeto',
  Coste INT NOT NULL COMMENT 'Costo del Objeto',
- CONSTRAINT Pk_Id_Objetos PRIMARY KEY (Id_Objetos)
+ CONSTRAINT Pk_Id_Objetos PRIMARY KEY (Id_Objeto)
 ) COMMENT 'Tabla de los Objetos';
 
 CREATE TABLE IF NOT EXISTS Objetos_Usuarios (
@@ -69,9 +69,17 @@ CREATE TABLE IF NOT EXISTS Objetos_Usuarios (
  Id_Usuario INT NULL COMMENT 'Identificador del usuario',
  Id_Objeto INT NULL COMMENT 'Identificador del Objeto',
  CONSTRAINT PK_Id_Compra PRIMARY KEY (Id_Compra),
- CONSTRAINT FK_Id_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuarios(id),
- CONSTRAINT FK_Id_Objeto FOREIGN KEY (Id_Objeto) REFERENCES Objetos(id)
-);
+ CONSTRAINT FK_Id_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuarios(Id_usuario),
+ CONSTRAINT FK_Id_Objeto FOREIGN KEY (Id_Objeto) REFERENCES Objetos(Id_Objeto)
+) COMMENT 'Tabla de las Compras de cada usuario';
 
 
-
+CREATE TABLE IF NOT EXISTS Partida (
+ Id_Partida INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador de la partida',
+ Id_User1 INT NULL COMMENT 'Identificador del jugador 1',
+ Id_User2 INT NULL COMMENT 'Identificador del jugador 2',
+ Estado VARCHAR(30) NULL COMMENT 'Estado de la Partida',
+ CONSTRAINT PK_Id_Partida PRIMARY KEY (Id_Partida),
+ CONSTRAINT FK_Id_Player1 FOREIGN KEY (Id_User1) REFERENCES Usuarios(Id_usuario),
+ CONSTRAINT FK_Id_Player2 FOREIGN KEY (Id_User2) REFERENCES Usuarios(Id_usuario)
+) COMMENT 'Tabla de las partidas';
