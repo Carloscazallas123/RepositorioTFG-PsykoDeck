@@ -64,4 +64,14 @@ CREATE TABLE IF NOT EXISTS Objetos (
  CONSTRAINT Pk_Id_Objetos PRIMARY KEY (Id_Objetos)
 ) COMMENT 'Tabla de los Objetos';
 
+CREATE TABLE IF NOT EXISTS Objetos_Usuarios (
+ Id_Compra INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador de la compra',
+ Id_Usuario INT NULL COMMENT 'Identificador del usuario',
+ Id_Objeto INT NULL COMMENT 'Identificador del Objeto',
+ CONSTRAINT PK_Id_Compra PRIMARY KEY (Id_Compra),
+ CONSTRAINT FK_Id_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuarios(id),
+ CONSTRAINT FK_Id_Objeto FOREIGN KEY (Id_Objeto) REFERENCES Objetos(id)
+);
+
+
 
