@@ -29,19 +29,30 @@ CREATE TABLE IF NOT EXISTS Cartas (
 );
 
 CREATE TABLE IF NOT EXISTS Criaturas (
-  Id_carta INT NOT NULL,
-  Atq      INT NOT NULL,
-  Vid      INT NOT NULL,
-  Vel      INT NOT NULL,
-  Id_tipo  INT NOT NULL,
-  CONSTRAINT PK_Criatura PRIMARY KEY (Id_carta),
+  Id_criatura INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador de la criatura',
+  Atq      INT NOT NULL COMMENT 'Ataque de la criatura',
+  Vid      INT NOT NULL COMMENT 'Vida de la criatura',
+  Vel      INT NOT NULL COMMENT 'Velocidad de la criatura',
+  Id_tipo  INT NOT NULL COMMENT 'Identificador de su tipo',
+  Id_carta INT NULL COMMENT 'Identifcador de la Carta',
+  CONSTRAINT PK_Criatura PRIMARY KEY (Id_criatura),
   CONSTRAINT FK_Criatura_Carta FOREIGN KEY (Id_carta) REFERENCES Cartas(Id_carta),
   CONSTRAINT FK_Criatura_Tipo FOREIGN KEY (Id_tipo) REFERENCES Tipos(Id_tipo)
 );
 
 CREATE TABLE IF NOT EXISTS Hechizos (
-  Id_carta INT NOT NULL,
-  Efecto   VARCHAR(60) NOT NULL,
-  CONSTRAINT PK_Hechizo PRIMARY KEY (Id_carta),
+  Id_Hechizo INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador del Hechizo',
+  Efecto   VARCHAR(60) NOT NULL COMMENT 'Efecto de la carta',
+  Id_carta INT NULL COMMENT 'Identificador de la carta',
+  CONSTRAINT PK_Hechizo PRIMARY KEY (Id_Hechizo),
   CONSTRAINT FK_Hechizo_Carta FOREIGN KEY (Id_carta) REFERENCES Cartas(Id_carta)
 );
+
+CREATE TABLE IF NOT EXISTS Escenarios (
+ Id_Escenario INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador del escenario',
+ Nombre VARCHAR(50) NOT NULL COMMENT 'Nombre del escenario',
+ Descripcion VARCHAR(500) NOT NULL COMMENT 'Descripcion del escenario',
+ CONSTRAINT PK_Escenario PRIMARY KEY (Id_Escenario)
+);
+
+
