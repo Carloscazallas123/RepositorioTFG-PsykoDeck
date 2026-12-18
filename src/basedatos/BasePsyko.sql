@@ -41,6 +41,10 @@ CREATE TABLE IF NOT EXISTS Hechizos (
  CONSTRAINT Pk_Id_Hechizo PRIMARY KEY (Id_Hechizo)
 );
 
+-- CREATE TABLE IF NOT EXISTS Cartas (
+ --
+-- );
+
 
 
 
