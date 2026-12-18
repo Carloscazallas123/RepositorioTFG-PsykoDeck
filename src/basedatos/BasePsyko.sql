@@ -56,3 +56,7 @@ CREATE TABLE IF NOT EXISTS Escenarios (
 );
 
 
+CREATE TABLE IF NOT EXISTS Objetos (
+ ID_
+
+);
