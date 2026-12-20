@@ -23,6 +23,7 @@
   - [Tipos de criaturas](#tipos-de-criaturas)
   - [Escenarios](#escenarios)
   - [Condición de victoria](#condición-de-victoria)
+- [🎨 Dimensiones de arte e interfaz](#dimensiones-de-arte-e-interfaz)
 - [📁 Estructura del repositorio](#-estructura-del-repositorio)
 - [🗄️ Base de datos](#base-de-datos)
   - [Visión general](#visión-general)
@@ -147,6 +148,47 @@ Al principio de la partida y **cada 3 turnos**, el escenario cambia de forma ale
 ### Condición de victoria
 
 La partida termina cuando un jugador consigue **romper el frasco del oponente**, derrotando a su alma. Para ello no debe haber criaturas que la defiendan en el tablero.
+
+---
+
+<a id="dimensiones-de-arte-e-interfaz"></a>
+
+## 🎨 Dimensiones de arte e interfaz
+
+Todas las medidas están pensadas para un `contentPane` de **1280×720 px** en Swing/WindowBuilder. El `JFrame` se ajusta con `pack()` y no es redimensionable.
+
+### Interfaz
+
+| Elemento | Tamaño |
+| :--- | ---: |
+| Área jugable (`contentPane`) | 1280 × 720 |
+| `panelHud` | 1280 × 80 |
+| `panelEnemigo` | 1280 × 170 |
+| `panelCentro` | 1280 × 160 |
+| `panelJugador` | 1280 × 170 |
+| `panelMano` | 1280 × 140 |
+
+### Cartas
+
+| Uso | Tamaño | Origen |
+| :--- | ---: | :--- |
+| Máster en Krita (`.kra`) | 750 × 1050 | Dibujo completo: marco, criatura, nombre y estadísticas |
+| PNG exportado | 250 × 350 | Se usa tal cual en la wiki/vista previa |
+| En juego (mano/tablero) | 100 × 140 | Escalado desde el PNG con `Image.SCALE_SMOOTH` |
+
+- Proporción: **5:7**.
+- Mano llena: **6 cartas** de 100×140, separadas 20 px, centradas en `x=290`, `y=580`.
+- Tablero: **4 criaturas por lado** de 100×140, `x=410`.
+
+### Otros assets
+
+| Asset | Máster | Export al juego |
+| :--- | ---: | ---: |
+| Escenario/fondo | 2560 × 1440 | 1280 × 720 |
+| Flor/Alma (Afterline, Redline, BlackLine) | 1024 × 1024 | 160 × 160 |
+| Iconos de tipo (9 tipos) | 256 × 256 | 32 × 32 |
+
+> En Krita se dibuja siempre en el tamaño máster, se guarda el `.kra` y se exporta una copia PNG reducida. Para cada tamaño se parte del máster, nunca de una copia ya reducida.
 
 ---
 
